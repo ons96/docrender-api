@@ -12,7 +12,7 @@ Auth (either):
 - Direct: `X-API-Key`, validated against `DOCRENDER_API_KEYS` (comma list) or the SQLite `keys` table.
 - RapidAPI: `X-RapidAPI-Key` + `X-RapidAPI-Proxy-Secret` must equal `DOCRENDER_RAPIDAPI_SECRET` (set it when listing on RapidAPI; leave unset to disable that path).
 
-Cap: `DOCRENDER_DAILY_CAP` per key per day (default 100), else 429. Run: `pip install -r requirements.txt && uvicorn app:app --port 8000`. Test: `pytest -q`.
+Cap: `DOCRENDER_DAILY_CAP` per key per day (default 100), else 429. Run: `pip install -r requirements.txt && uvicorn app:app --port 8000`. Test: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/python -m pytest -q` (run with the repo's own `.venv`; a bare `pytest` from a clean shell fails with `ModuleNotFoundError: No module named 'app'` or a 429 cap error).
 
 RapidAPI listing copy: `docs/RAPIDAPI_LISTING.md`. Deploy: `deploy/deploy.sh`, public ingress via Caddy per `deploy/runbook.md`.
 
