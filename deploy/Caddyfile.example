@@ -1,0 +1,7 @@
+# Example Caddy ingress for docrender-api on VPS-155.
+# Set DOCRENDER_DOMAIN to the public hostname you control, then run Caddy
+# with this file. Caddy obtains and renews TLS automatically.
+{$DOCRENDER_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8091
+}
